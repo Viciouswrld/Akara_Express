@@ -1,0 +1,54 @@
+<footer class="bg-akara-brown dark:bg-black/40 text-akara-cream mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+    <div>
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-9 h-9 rounded-full bg-akara-gold flex items-center justify-center text-lg font-display font-bold text-akara-brown-dark">A</span>
+        <span class="font-display font-bold text-lg">{{ business.name }}</span>
+      </div>
+      <p class="text-sm text-akara-cream/70 leading-relaxed">{{ business.tagline }}</p>
+      <div class="flex gap-3 mt-4">
+        <a href="{{ business.facebook_url|default:'#' }}" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-akara-gold hover:text-akara-brown-dark transition">f</a>
+        <a href="{{ business.instagram_url|default:'#' }}" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-akara-gold hover:text-akara-brown-dark transition">ig</a>
+        <a href="{{ business.twitter_url|default:'#' }}" aria-label="Twitter/X" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-akara-gold hover:text-akara-brown-dark transition">x</a>
+        <a href="https://wa.me/{{ business.whatsapp_number }}" target="_blank" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-akara-gold hover:text-akara-brown-dark transition">wa</a>
+      </div>
+    </div>
+
+    <div>
+      <h4 class="font-display font-semibold mb-4">Quick Links</h4>
+      <ul class="space-y-2 text-sm text-akara-cream/80">
+        <li><a href="{% url 'home' %}" class="hover:text-akara-gold">Home</a></li>
+        <li><a href="{% url 'menu_list' %}" class="hover:text-akara-gold">Menu</a></li>
+        <li><a href="{% url 'checkout' %}" class="hover:text-akara-gold">Book Order</a></li>
+        <li><a href="{% url 'about' %}" class="hover:text-akara-gold">About Us</a></li>
+        <li><a href="{% url 'contact' %}" class="hover:text-akara-gold">Contact</a></li>
+        <li><a href="{% url 'track_booking' %}" class="hover:text-akara-gold">Track Order</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="font-display font-semibold mb-4">Contact</h4>
+      <ul class="space-y-2 text-sm text-akara-cream/80">
+        <li>📞 {{ business.phone }}</li>
+        <li>✉️ {{ business.email }}</li>
+        <li>📍 {{ business.address }}</li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="font-display font-semibold mb-4">Opening Hours</h4>
+      <p class="text-sm text-akara-cream/80 whitespace-pre-line">{{ business.opening_hours }}</p>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-akara-cream/60">
+      <p>&copy; {% now "Y" %} {{ business.name }}. All rights reserved.</p>
+      <div class="flex gap-4">
+        <a href="#" class="hover:text-akara-gold">Privacy Policy</a>
+        <a href="#" class="hover:text-akara-gold">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>

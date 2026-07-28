@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Book Your Order — {{ business.name }}{% endblock %}
+{% block content %}
+<section class="max-w-5xl mx-auto px-4 sm:px-6 py-14 grid lg:grid-cols-3 gap-10">
+
+  <div class="lg:col-span-2 bg-white dark:bg-white/5 rounded-2xl shadow-soft p-6 sm:p-8">
+    <h1 class="font-display text-2xl sm:text-3xl font-bold mb-6">Complete Your Booking</h1>
+
+    <form method="post" class="space-y-5" novalidate>
+      {% csrf_token %}
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label class="block text-sm font-medium mb-1">Customer Name</label>
+          {{ form.customer_name }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Phone Number</label>
+          {{ form.phone_number }}
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1">WhatsApp Number <span class="text-akara-brown/50 font-normal">(optional)</span></label>
+        {{ form.whatsapp_number }}
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label class="block text-sm font-medium mb-1">Pickup Date</label>
+          {{ form.pickup_date }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Pickup Time</label>
+          {{ form.pickup_time }}
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1">Special Instructions</label>
+        {{ form.special_instructions }}
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-2">Payment Method</label>
+        <div class="grid grid-cols-3 gap-3">
+          {% for radio in form.payment_method %}
+            <label class="flex items-center justify-center gap-2 border-2 border-akara-brown/15 dark:border-akara-cream/20 rounded-xl py-3 text-sm font-medium cursor-pointer has-[:checked]:border-akara-gold has-[:checked]:bg-akara-gold/10">
+              {{ radio.tag }} {{ radio.choice_label }}
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if form.non_field_errors %}
+        <p class="text-red-600 text-sm">{{ form.non_field_errors }}</p>
+      {% endif %}
+
+      <button type="submit" class="w-full py-3 rounded-full bg-akara-gold text-akara-brown-dark font-bold shadow-soft hover:bg-akara-gold-light transition">
+        Submit Booking
+      </button>
+    </form>
+  </div>
+
+  <div class="bg-akara-cream dark:bg-white/5 rounded-2xl shadow-soft p-6 h-fit sticky top-24">
+    <h2 class="font-display font-bold text-lg mb-4">Order Summary</h2>
+    <div class="space-y-3 mb-4">
+      {% for entry in cart %}
+      <div class="flex justify-between text-sm">
+        <span>{{ entry.quantity }} × {{ entry.menu_item.name }}</span>
+        <span class="font-medium">₦{{ entry.subtotal }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="border-t border-akara-brown/10 dark:border-white/10 pt-4 flex justify-between font-display font-bold">
+      <span>Total</span>
+      <span class="text-akara-gold">₦{{ cart_total }}</span>
+    </div>
+    <a href="{% url 'view_cart' %}" class="block text-center text-sm text-akara-green mt-4 hover:underline">Edit basket</a>
+  </div>
+</section>
+{% endblock %}

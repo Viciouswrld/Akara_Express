@@ -1,0 +1,39 @@
+.reveal {
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, rgba(27,67,50,0.85) 0%, rgba(92,58,33,0.75) 100%);
+}
+
+.card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #F2A900;
+  border-radius: 999px;
+}
+
+.step-dot.active {
+  background-color: #1B4332;
+  color: white;
+}
+
+/* Fallback styling for Django-rendered inputs that don't carry Tailwind classes
+   (e.g. the built-in AuthenticationForm on the login page) */
+form input[type="text"]:not([class]),
+form input[type="password"]:not([class]),
+form input[type="email"]:not([class]) {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(92, 58, 33, 0.15);
+  background: white;
+}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Booking Confirmed — {{ business.name }}{% endblock %}
+{% block content %}
+<section class="max-w-2xl mx-auto px-4 sm:px-6 py-16">
+  <div class="bg-white dark:bg-white/5 rounded-2xl shadow-soft p-8 text-center">
+    <div class="w-16 h-16 rounded-full bg-akara-green/10 text-akara-green flex items-center justify-center text-3xl mx-auto mb-4">✓</div>
+    <h1 class="font-display text-2xl sm:text-3xl font-bold mb-2">Booking Confirmed!</h1>
+    <p class="text-akara-brown/70 dark:text-akara-cream/70 mb-6">Thank you, {{ booking.customer_name }}. We're getting your akara ready.</p>
+
+    <div class="bg-akara-cream dark:bg-white/5 rounded-xl p-5 mb-6 text-left">
+      <div class="flex justify-between text-sm mb-2">
+        <span class="text-akara-brown/60 dark:text-akara-cream/60">Booking Number</span>
+        <span class="font-bold text-akara-gold">{{ booking.booking_number }}</span>
+      </div>
+      <div class="flex justify-between text-sm mb-2">
+        <span class="text-akara-brown/60 dark:text-akara-cream/60">Pickup</span>
+        <span class="font-medium">{{ booking.pickup_date }} at {{ booking.pickup_time }}</span>
+      </div>
+      <div class="flex justify-between text-sm mb-2">
+        <span class="text-akara-brown/60 dark:text-akara-cream/60">Estimated Preparation Time</span>
+        <span class="font-medium">{{ booking.estimated_prep_minutes }} minutes</span>
+      </div>
+      <div class="flex justify-between text-sm">
+        <span class="text-akara-brown/60 dark:text-akara-cream/60">Payment Method</span>
+        <span class="font-medium">{{ booking.get_payment_method_display }}</span>
+      </div>
+    </div>
+
+    <div class="text-left mb-6">
+      <h2 class="font-display font-semibold mb-3">Order Summary</h2>
+      <div class="divide-y divide-akara-brown/10 dark:divide-white/10">
+        {% for item in booking.items.all %}
+        <div class="flex justify-between py-2 text-sm">
+          <span>{{ item.quantity }} × {{ item.menu_item.name }}</span>
+          <span class="font-medium">₦{{ item.subtotal }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="flex justify-between pt-3 font-display font-bold">
+        <span>Total</span>
+        <span class="text-akara-gold">₦{{ booking.total_amount }}</span>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-3">
+      <a href="https://wa.me/{{ business.whatsapp_number }}?text={{ whatsapp_text }}" target="_blank"
+         class="flex-1 px-6 py-3 rounded-full bg-akara-green text-white font-semibold hover:bg-akara-green-light transition">
+        Send via WhatsApp
+      </a>
+      <a href="{% url 'track_booking' %}" class="flex-1 px-6 py-3 rounded-full border-2 border-akara-brown/20 dark:border-akara-cream/20 font-semibold hover:bg-akara-gold/10 transition">
+        Track This Order
+      </a>
+    </div>
+    <a href="{% url 'home' %}" class="block text-sm text-akara-green mt-5 hover:underline">← Back to Home</a>
+  </div>
+</section>
+{% endblock %}

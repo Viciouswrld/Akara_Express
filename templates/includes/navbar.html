@@ -1,0 +1,83 @@
+{% load static %}
+<header class="sticky top-0 z-50 bg-white/90 dark:bg-akara-brown-dark/90 backdrop-blur border-b border-akara-gold/20 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <a href="{% url 'home' %}" class="flex items-center gap-2 shrink-0">
+        <span class="w-9 h-9 rounded-full bg-akara-gold flex items-center justify-center text-lg font-display font-bold text-akara-brown-dark">A</span>
+        <span class="font-display font-bold text-lg text-akara-brown dark:text-akara-cream">{{ business.name }}</span>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden lg:flex items-center gap-8 font-medium text-sm">
+        <a href="{% url 'home' %}" class="hover:text-akara-gold transition">Home</a>
+        <a href="{% url 'menu_list' %}" class="hover:text-akara-gold transition">Menu</a>
+        <a href="{% url 'checkout' %}" class="hover:text-akara-gold transition">Book Order</a>
+        <a href="{% url 'about' %}" class="hover:text-akara-gold transition">About Us</a>
+        <a href="{% url 'contact' %}" class="hover:text-akara-gold transition">Contact</a>
+        <a href="{% url 'track_booking' %}" class="hover:text-akara-gold transition">Track Order</a>
+      </nav>
+
+      <!-- Right actions -->
+      <div class="flex items-center gap-3">
+        <!-- Search -->
+        <form action="{% url 'menu_list' %}" method="get" class="hidden md:flex items-center relative">
+          <input type="text" name="q" placeholder="Search akara..."
+            class="w-40 lg:w-56 pl-9 pr-3 py-2 text-sm rounded-full border border-akara-brown/15 dark:border-akara-cream/20 bg-akara-cream/60 dark:bg-white/5 focus:outline-none focus:ring-2 focus:ring-akara-gold">
+          <svg class="w-4 h-4 absolute left-3 text-akara-brown/50 dark:text-akara-cream/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+        </form>
+
+        <!-- Dark mode toggle -->
+        <button id="darkModeToggle" aria-label="Toggle dark mode"
+          class="w-9 h-9 rounded-full flex items-center justify-center border border-akara-brown/15 dark:border-akara-cream/20 hover:bg-akara-gold/10 transition">
+          <span id="iconMoon">🌙</span>
+          <span id="iconSun" class="hidden">☀️</span>
+        </button>
+
+        <!-- Cart -->
+        <a href="{% url 'view_cart' %}" class="relative w-9 h-9 rounded-full flex items-center justify-center border border-akara-brown/15 dark:border-akara-cream/20 hover:bg-akara-gold/10 transition">
+          🧺
+          {% if cart_count %}
+          <span class="absolute -top-1 -right-1 bg-akara-green text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">{{ cart_count }}</span>
+          {% endif %}
+        </a>
+
+        {% if user.is_authenticated %}
+          <a href="{% url 'order_history' %}" class="hidden sm:inline-block w-9 h-9 rounded-full flex items-center justify-center border border-akara-brown/15 dark:border-akara-cream/20 hover:bg-akara-gold/10 transition" title="My Orders">👤</a>
+        {% else %}
+          <a href="{% url 'login' %}" class="hidden sm:inline-block text-sm font-medium hover:text-akara-gold transition">Login</a>
+        {% endif %}
+
+        <a href="{% url 'checkout' %}" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-akara-gold text-akara-brown-dark font-semibold text-sm shadow-soft hover:bg-akara-gold-light transition">
+          Book Now
+        </a>
+
+        <!-- Mobile menu button -->
+        <button id="mobileMenuBtn" class="lg:hidden w-9 h-9 flex items-center justify-center" aria-label="Open menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile nav panel -->
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-akara-gold/20 bg-white dark:bg-akara-brown-dark px-4 py-4 space-y-3">
+    <form action="{% url 'menu_list' %}" method="get" class="flex items-center relative mb-2">
+      <input type="text" name="q" placeholder="Search akara..." class="w-full pl-9 pr-3 py-2 text-sm rounded-full border border-akara-brown/15 dark:border-akara-cream/20 bg-akara-cream/60 dark:bg-white/5">
+      <svg class="w-4 h-4 absolute left-3 text-akara-brown/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+    </form>
+    <a href="{% url 'home' %}" class="block py-2 font-medium">Home</a>
+    <a href="{% url 'menu_list' %}" class="block py-2 font-medium">Menu</a>
+    <a href="{% url 'checkout' %}" class="block py-2 font-medium">Book Order</a>
+    <a href="{% url 'about' %}" class="block py-2 font-medium">About Us</a>
+    <a href="{% url 'contact' %}" class="block py-2 font-medium">Contact</a>
+    <a href="{% url 'track_booking' %}" class="block py-2 font-medium">Track Order</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'order_history' %}" class="block py-2 font-medium">My Orders</a>
+    {% else %}
+      <a href="{% url 'login' %}" class="block py-2 font-medium">Login</a>
+    {% endif %}
+    <a href="{% url 'checkout' %}" class="block text-center mt-2 px-4 py-3 rounded-full bg-akara-gold text-akara-brown-dark font-semibold">Book Now</a>
+  </div>
+</header>

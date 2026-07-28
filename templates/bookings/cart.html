@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Your Basket — {{ business.name }}{% endblock %}
+{% block content %}
+<section class="max-w-3xl mx-auto px-4 sm:px-6 py-14">
+  <h1 class="font-display text-3xl font-bold mb-8 text-center">Your Booking Basket</h1>
+
+  {% if cart %}
+    <div class="bg-white dark:bg-white/5 rounded-2xl shadow-soft divide-y divide-akara-brown/10 dark:divide-white/10">
+      {% for entry in cart %}
+      <div class="flex items-center gap-4 p-4 sm:p-5">
+        <div class="w-16 h-16 rounded-xl overflow-hidden bg-akara-gold/10 shrink-0">
+          {% if entry.menu_item.image %}
+            <img src="{{ entry.menu_item.image.url }}" class="w-full h-full object-cover" alt="{{ entry.menu_item.name }}">
+          {% else %}
+            <img src="https://images.unsplash.com/photo-1626082927389-6cd097cee6a6?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover" alt="{{ entry.menu_item.name }}">
+          {% endif %}
+        </div>
+        <div class="flex-1">
+          <p class="font-semibold">{{ entry.menu_item.name }}</p>
+          <p class="text-sm text-akara-brown/60 dark:text-akara-cream/60">₦{{ entry.price }} each</p>
+        </div>
+        <form action="{% url 'update_cart_item' entry.menu_item.id %}" method="post" class="flex items-center border border-akara-brown/15 dark:border-akara-cream/20 rounded-full overflow-hidden">
+          {% csrf_token %}
+          <button type="submit" name="quantity" value="{{ entry.quantity|add:"-1" }}" class="w-8 h-8 hover:bg-akara-gold/10">−</button>
+          <span class="w-8 text-center text-sm">{{ entry.quantity }}</span>
+          <button type="submit" name="quantity" value="{{ entry.quantity|add:"1" }}" class="w-8 h-8 hover:bg-akara-gold/10">+</button>
+        </form>
+        <p class="font-semibold w-20 text-right">₦{{ entry.subtotal }}</p>
+        <form action="{% url 'remove_from_cart' entry.menu_item.id %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="text-red-500 hover:text-red-700 text-sm ml-2" aria-label="Remove">✕</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="flex items-center justify-between mt-6 text-lg font-display font-bold">
+      <span>Total</span>
+      <span class="text-akara-gold">₦{{ cart_total }}</span>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-4 mt-8">
+      <a href="{% url 'menu_list' %}" class="flex-1 text-center px-6 py-3 rounded-full border-2 border-akara-brown/20 dark:border-akara-cream/20 font-semibold hover:bg-akara-gold/10 transition">
+        Add More Items
+      </a>
+      <a href="{% url 'checkout' %}" class="flex-1 text-center px-6 py-3 rounded-full bg-akara-gold text-akara-brown-dark font-semibold shadow-soft hover:bg-akara-gold-light transition">
+        Proceed to Booking
+      </a>
+    </div>
+  {% else %}
+    <div class="text-center py-16">
+      <p class="text-akara-brown/60 dark:text-akara-cream/60 mb-6">Your basket is empty.</p>
+      <a href="{% url 'menu_list' %}" class="inline-flex px-6 py-3 rounded-full bg-akara-gold text-akara-brown-dark font-semibold shadow-soft hover:bg-akara-gold-light transition">
+        Browse Menu
+      </a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

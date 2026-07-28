@@ -1,0 +1,6 @@
+Django>=5.0,<5.3
+whitenoise>=6.6
+Pillow>=10.3
+psycopg2-binary>=2.9   # only needed if using PostgreSQL
+gunicorn>=22.0          # production WSGI server
+python-dotenv>=1.0      # optional: load .env locally

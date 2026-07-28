@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- HERO -->
+<section id="home" class="relative overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1626082927389-6cd097cee6a6?auto=format&fit=crop&w=1600&q=80"
+       alt="Freshly fried golden akara"
+       class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 hero-gradient"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-24 sm:py-32 lg:py-40 text-white">
+    <div class="max-w-xl reveal opacity-0 translate-y-6">
+      <span class="inline-block bg-akara-gold text-akara-brown-dark text-xs font-bold px-3 py-1 rounded-full mb-4 tracking-wide">
+        FRESH • HOT • MADE TO ORDER
+      </span>
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
+        Fresh Akara, <span class="text-akara-gold">Made to Order.</span>
+      </h1>
+      <p class="text-base sm:text-lg text-white/90 mb-8">
+        Skip the queue. Book your akara in advance and pick it up fresh and hot.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="{% url 'checkout' %}" class="px-6 py-3 rounded-full bg-akara-gold text-akara-brown-dark font-semibold shadow-soft hover:bg-akara-gold-light transition">
+          Book Now
+        </a>
+        <a href="{% url 'menu_list' %}" class="px-6 py-3 rounded-full border-2 border-white/70 text-white font-semibold hover:bg-white/10 transition">
+          View Menu
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="bg-akara-green text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap justify-around gap-4 text-sm font-medium">
+    <span>🌾 Fresh Ingredients Daily</span>
+    <span>🧼 Hygienic Preparation</span>
+    <span>⚡ Fast Pickup</span>
+    <span>🇳🇬 Proudly Nigerian</span>
+  </div>
+</section>
+
+<!-- FEATURED MENU -->
+<section id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+  <div class="text-center max-w-2xl mx-auto mb-12 reveal opacity-0 translate-y-6">
+    <h2 class="font-display text-3xl sm:text-4xl font-bold text-akara-brown dark:text-akara-cream mb-3">Popular Right Now</h2>
+    <p class="text-akara-brown/70 dark:text-akara-cream/70">Golden, crispy, and made fresh in small batches every morning.</p>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-5 sm:gap-7">
+    {% for item in featured_items %}
+    <div class="reveal opacity-0 translate-y-6 card-hover bg-white dark:bg-white/5 rounded-2xl shadow-soft overflow-hidden">
+      <div class="aspect-square bg-akara-gold/10 overflow-hidden">
+        {% if item.image %}
+          <img src="{{ item.image.url }}" alt="{{ item.name }}" class="w-full h-full object-cover">
+        {% else %}
+          <img src="https://images.unsplash.com/photo-1626082927389-6cd097cee6a6?auto=format&fit=crop&w=600&q=80" alt="{{ item.name }}" class="w-full h-full object-cover">
+        {% endif %}
+      </div>
+      <div class="p-4">
+        <h3 class="font-display font-semibold text-sm sm:text-base mb-1">{{ item.name }}</h3>
+        <p class="text-akara-gold font-bold text-sm sm:text-base">₦{{ item.price }}</p>
+      </div>
+    </div>
+    {% empty %}
+      <p class="col-span-full text-center text-akara-brown/60 dark:text-akara-cream/60">Menu items coming soon — check back shortly!</p>
+    {% endfor %}
+  </div>
+
+  <div class="text-center mt-10">
+    <a href="{% url 'menu_list' %}" class="inline-flex items-center px-6 py-3 rounded-full bg-akara-brown text-white font-semibold hover:bg-akara-brown-dark transition">
+      See Full Menu
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT SNIPPET -->
+<section class="bg-white dark:bg-white/5 py-16 sm:py-20">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-10 items-center">
+    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80"
+         alt="Akara preparation" class="rounded-2xl shadow-soft w-full h-72 object-cover reveal opacity-0 translate-y-6">
+    <div class="reveal opacity-0 translate-y-6">
+      <h2 class="font-display text-3xl font-bold mb-4">Our Story</h2>
+      <p class="text-akara-brown/80 dark:text-akara-cream/80 leading-relaxed mb-6">{{ business.about_text|truncatewords:45 }}</p>
+      <a href="{% url 'about' %}" class="text-akara-green font-semibold hover:underline">Read more about us →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+  <div class="text-center max-w-2xl mx-auto mb-12 reveal opacity-0 translate-y-6">
+    <h2 class="font-display text-3xl sm:text-4xl font-bold mb-3">What Our Customers Say</h2>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for t in testimonials %}
+    <div class="reveal opacity-0 translate-y-6 bg-white dark:bg-white/5 rounded-2xl shadow-soft p-6">
+      <div class="flex items-center gap-3 mb-3">
+        {% if t.photo %}
+          <img src="{{ t.photo.url }}" class="w-11 h-11 rounded-full object-cover" alt="{{ t.customer_name }}">
+        {% else %}
+          <div class="w-11 h-11 rounded-full bg-akara-gold/30 flex items-center justify-center font-bold">{{ t.customer_name|first }}</div>
+        {% endif %}
+        <div>
+          <p class="font-semibold text-sm">{{ t.customer_name }}</p>
+          <p class="text-akara-gold text-xs">{% for i in "12345" %}{% if forloop.counter <= t.rating %}★{% else %}☆{% endif %}{% endfor %}</p>
+        </div>
+      </div>
+      <p class="text-sm text-akara-brown/80 dark:text-akara-cream/80">"{{ t.comment }}"</p>
+    </div>
+    {% empty %}
+      <p class="col-span-full text-center text-akara-brown/60 dark:text-akara-cream/60">Be our first happy customer — book today!</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="bg-akara-brown dark:bg-black/30 py-16">
+  <div class="max-w-3xl mx-auto text-center px-4 reveal opacity-0 translate-y-6">
+    <h2 class="font-display text-3xl font-bold text-white mb-4">Craving Akara Right Now?</h2>
+    <p class="text-white/80 mb-8">Book ahead and skip the wait — hot, fresh akara ready exactly when you want it.</p>
+    <a href="{% url 'checkout' %}" class="inline-flex items-center px-8 py-3 rounded-full bg-akara-gold text-akara-brown-dark font-semibold shadow-soft hover:bg-akara-gold-light transition">
+      Book Your Akara Now
+    </a>
+  </div>
+</section>
+
+{% endblock %}

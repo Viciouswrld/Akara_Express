@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{{ business.name }} — Fresh Akara, Made to Order{% endblock %}</title>
+<meta name="description" content="Book and pre-order fresh, hot akara online in Nigeria. Skip the queue with {{ business.name }}.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          akara: {
+            gold: '#F2A900',
+            'gold-light': '#FFD670',
+            brown: '#5C3A21',
+            'brown-dark': '#3B2412',
+            green: '#1B4332',
+            'green-light': '#2D6A4F',
+            cream: '#FFF8E7',
+          }
+        },
+        fontFamily: {
+          display: ['Poppins', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+        },
+        boxShadow: {
+          soft: '0 10px 30px -10px rgba(92, 58, 33, 0.25)',
+        }
+      }
+    }
+  }
+</script>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="font-body bg-akara-cream dark:bg-akara-brown-dark text-akara-brown dark:text-akara-cream transition-colors duration-300">
+
+{% include "includes/navbar.html" %}
+
+<main>
+  {% if messages %}
+    <div class="max-w-4xl mx-auto px-4 pt-4 space-y-2">
+      {% for message in messages %}
+        <div class="rounded-xl px-4 py-3 text-sm font-medium shadow-soft
+          {% if message.tags == 'success' %} bg-akara-green/10 text-akara-green border border-akara-green/30
+          {% elif message.tags == 'error' %} bg-red-50 text-red-700 border border-red-200
+          {% else %} bg-akara-gold/10 text-akara-brown border border-akara-gold/40 {% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</main>
+
+{% include "includes/footer.html" %}
+
+<button id="backToTop" aria-label="Back to top"
+  class="hidden fixed bottom-6 right-6 z-40 bg-akara-green text-white w-12 h-12 rounded-full shadow-soft items-center justify-center hover:bg-akara-green-light transition">
+  ↑
+</button>
+
+<script src="{% static 'js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
